@@ -19,6 +19,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 
 # Cursor (optional — remove next line if you want to commit Cursor config)
 .cursor/

@@ -33,7 +33,9 @@ const validateRegisterBody = ({ name, email, password, role }) => {
 
 const validateLoginBody = ({ email, password }) => {
   if (!email || !EMAIL.test(String(email).trim())) return "Invalid email format";
-  if (!password || !PASSWORD.test(password)) return "Invalid password format";
+  if (typeof password !== "string" || password.trim().length < 1 || password.length > 128) {
+    return "Password is required";
+  }
   return null;
 };
 

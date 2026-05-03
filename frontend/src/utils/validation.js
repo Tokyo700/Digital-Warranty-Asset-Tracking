@@ -26,6 +26,11 @@ export const isValidCalendarDate = (ymd) => {
 export const validateEmail = (v) => (PATTERNS.email.test(String(v).trim()) ? null : "Invalid email format");
 export const validatePassword = (v) =>
   PATTERNS.password.test(v) ? null : "Password must be 8–128 chars with at least one letter and one number";
+export const validateLoginPassword = (v) => {
+  const s = typeof v === "string" ? v : "";
+  if (s.trim().length < 1 || s.length > 128) return "Password is required";
+  return null;
+};
 export const validateName = (v) =>
   PATTERNS.name.test(String(v).trim()) ? null : "Name must be 2–80 letters (spaces, apostrophe, period, hyphen allowed)";
 export const validateProductName = (v) =>

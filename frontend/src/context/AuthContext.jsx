@@ -20,6 +20,24 @@ export const AuthProvider = ({ children }) => {
     else localStorage.removeItem("user");
   }, [user]);
 
+  useEffect(() => {
+    const syncAuthState = async () => {
+      if (!token) {
+        if (user) setUser(null);
+        return;
+      }
+      try {
+        const { data } = await api.get("/auth/me");
+        if (data?.user) setUser(data.user);
+      } catch {
+        // Token is stale/invalid; clear local auth state to avoid mismatched role state.
+        setToken("");
+        setUser(null);
+      }
+    };
+    syncAuthState();
+  }, [token]);
+
   const register = async (payload) => {
     const { data } = await api.post("/auth/register", payload);
     setToken(data.token);
